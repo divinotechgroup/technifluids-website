@@ -1,0 +1,554 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<link rel="icon" type="image/svg+xml" href="favicon.svg" />
+<link rel="apple-touch-icon" href="favicon.svg" />
+<meta name="theme-color" content="#0A0E0D" />
+<title>Technifluids Nigeria Limited — Drilling Fluids Engineering & Oilfield Consultancy</title>
+<meta name="description" content="Technifluids Nigeria Limited is a Lagos-based oilfield service and consultancy company providing drilling and completion fluids engineering, mud engineering personnel, and reservoir drill-in fluid (RDIF) solutions across Nigeria and West Africa. Led by COREN-certified consultant Ebire Emmanuel Pelumi." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,700;12..96,800&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --ink:#0A0E0D;
+    --ink-2:#0F1514;
+    --panel:#121A18;
+    --line:rgba(255,255,255,.10);
+    --line-strong:rgba(255,255,255,.18);
+    --fog:#9AA8A3;
+    --bone:#EDEFEA;
+    --amber:#E2703A;
+    --amber-bright:#F4853F;
+    --teal:#3FA796;
+    --maxw:1240px;
+    --r:14px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    background:var(--ink);
+    color:var(--bone);
+    font-family:"IBM Plex Sans",sans-serif;
+    font-weight:300;
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+  /* grain + grid atmosphere */
+  body::before{
+    content:"";position:fixed;inset:0;z-index:0;pointer-events:none;
+    background-image:
+      linear-gradient(rgba(255,255,255,.025) 1px,transparent 1px),
+      linear-gradient(90deg,rgba(255,255,255,.025) 1px,transparent 1px);
+    background-size:64px 64px;
+    mask-image:radial-gradient(ellipse 90% 70% at 50% 0%,#000 30%,transparent 80%);
+  }
+  body::after{
+    content:"";position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.4;
+    background:radial-gradient(circle at 80% -10%,rgba(226,112,58,.18),transparent 45%),
+               radial-gradient(circle at 0% 30%,rgba(63,167,150,.10),transparent 40%);
+  }
+  .wrap{max-width:var(--maxw);margin:0 auto;padding:0 28px;position:relative;z-index:2}
+  a{color:inherit;text-decoration:none}
+  .mono{font-family:"IBM Plex Mono",monospace;font-weight:400;letter-spacing:.04em}
+  .eyebrow{
+    font-family:"IBM Plex Mono",monospace;font-size:.72rem;letter-spacing:.28em;
+    text-transform:uppercase;color:var(--amber);display:inline-flex;align-items:center;gap:.7em;
+  }
+  .eyebrow::before{content:"";width:26px;height:1px;background:var(--amber);display:inline-block}
+  h1,h2,h3{font-family:"Bricolage Grotesque",sans-serif;font-weight:700;line-height:1.02;letter-spacing:-.02em}
+
+  /* ---------- NAV ---------- */
+  header{position:fixed;top:0;left:0;right:0;z-index:50;transition:.4s}
+  header.scrolled{background:rgba(10,14,13,.82);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+  .nav{display:flex;align-items:center;justify-content:space-between;height:74px}
+  .brand{display:flex;align-items:center;gap:12px;font-family:"Bricolage Grotesque",sans-serif;font-weight:800;font-size:1.18rem;letter-spacing:-.02em}
+  .brand .glyph{width:30px;height:30px;position:relative;flex:none}
+  .brand .glyph svg{width:100%;height:100%}
+  .brand small{color:var(--fog);font-weight:400;font-family:"IBM Plex Mono",monospace;font-size:.6rem;letter-spacing:.18em;display:block;margin-top:1px}
+  .navlinks{display:flex;gap:34px;align-items:center}
+  .navlinks a{font-size:.86rem;color:var(--fog);transition:.25s;font-weight:400}
+  .navlinks a:hover{color:var(--bone)}
+  .btn{
+    font-family:"IBM Plex Mono",monospace;font-size:.78rem;letter-spacing:.06em;
+    padding:11px 20px;border-radius:100px;border:1px solid var(--amber);color:var(--amber);
+    transition:.3s;white-space:nowrap;display:inline-flex;align-items:center;gap:8px;
+  }
+  .btn:hover{background:var(--amber);color:var(--ink)}
+  .btn.solid{background:var(--amber);color:var(--ink)}
+  .btn.solid:hover{background:var(--amber-bright);border-color:var(--amber-bright)}
+  .burger{display:none;flex-direction:column;gap:5px;cursor:pointer;background:none;border:0;padding:6px}
+  .burger span{width:24px;height:2px;background:var(--bone);transition:.3s}
+
+  /* ---------- HERO ---------- */
+  .hero{padding:160px 0 90px;position:relative}
+  .hero-grid{display:grid;grid-template-columns:1.5fr .9fr;gap:60px;align-items:end}
+  .hero h1{font-size:clamp(2.8rem,7vw,5.6rem);margin:26px 0 0}
+  .hero h1 em{font-style:normal;color:var(--amber);position:relative}
+  .hero .lede{max-width:560px;margin-top:26px;font-size:1.12rem;color:var(--fog)}
+  .hero-cta{display:flex;gap:16px;margin-top:38px;flex-wrap:wrap}
+  .hero-side{border-left:1px solid var(--line);padding-left:28px;padding-bottom:8px}
+  .hero-side .k{font-family:"Bricolage Grotesque",sans-serif;font-size:2.6rem;font-weight:800;color:var(--bone);line-height:1}
+  .hero-side .row{padding:18px 0;border-bottom:1px solid var(--line)}
+  .hero-side .row:last-child{border-bottom:0}
+  .hero-side .lbl{font-family:"IBM Plex Mono",monospace;font-size:.7rem;letter-spacing:.16em;text-transform:uppercase;color:var(--fog);margin-top:8px}
+
+  .ticker{margin-top:70px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);overflow:hidden;white-space:nowrap;padding:16px 0;position:relative}
+  .ticker .track{display:inline-flex;gap:48px;animation:scroll 28s linear infinite}
+  .ticker span{font-family:"IBM Plex Mono",monospace;font-size:.8rem;color:var(--fog);letter-spacing:.12em;text-transform:uppercase}
+  .ticker span::before{content:"◆";color:var(--amber);margin-right:48px}
+  @keyframes scroll{to{transform:translateX(-50%)}}
+
+  /* ---------- SECTION SHELL ---------- */
+  section{position:relative;padding:100px 0}
+  .sec-head{max-width:680px;margin-bottom:58px}
+  .sec-head h2{font-size:clamp(2rem,4.4vw,3.2rem);margin-top:18px}
+  .sec-head p{color:var(--fog);margin-top:18px;font-size:1.05rem}
+
+  /* ---------- SERVICES ---------- */
+  .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
+  .card{background:var(--ink-2);padding:38px 32px;transition:.4s;position:relative;min-height:280px;display:flex;flex-direction:column}
+  .card:hover{background:var(--panel)}
+  .card .num{font-family:"IBM Plex Mono",monospace;font-size:.72rem;color:var(--amber);letter-spacing:.1em}
+  .card h3{font-size:1.42rem;margin:auto 0 14px;font-weight:600}
+  .card p{color:var(--fog);font-size:.95rem}
+  .card .ico{width:42px;height:42px;border:1px solid var(--line-strong);border-radius:9px;display:flex;align-items:center;justify-content:center;color:var(--amber);margin-bottom:auto}
+  .card .ico svg{width:20px;height:20px}
+
+  /* ---------- ABOUT ---------- */
+  .about{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center}
+  .about-copy h2{font-size:clamp(1.9rem,4vw,2.9rem);margin:16px 0 22px}
+  .about-copy p{color:var(--fog);margin-bottom:18px}
+  .about-copy p strong{color:var(--bone);font-weight:500}
+  .figure{
+    aspect-ratio:4/5;border-radius:var(--r);border:1px solid var(--line);position:relative;overflow:hidden;
+    background:
+      radial-gradient(circle at 30% 20%,rgba(226,112,58,.22),transparent 55%),
+      radial-gradient(circle at 80% 90%,rgba(63,167,150,.18),transparent 50%),
+      linear-gradient(160deg,#121A18,#0A0E0D);
+  }
+  .figure .pat{position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.05) 1px,transparent 1px);background-size:38px 38px;opacity:.6;z-index:3;pointer-events:none}
+  .figure .photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 18%;filter:contrast(1.05) saturate(.92) brightness(.98);z-index:1}
+  /* brand color-grade + legibility gradient over the photo */
+  .figure .grade{position:absolute;inset:0;z-index:2;pointer-events:none;
+    background:
+      linear-gradient(180deg,rgba(10,14,13,.10) 0%,rgba(10,14,13,0) 35%,rgba(10,14,13,.35) 70%,rgba(10,14,13,.92) 100%),
+      radial-gradient(circle at 75% 12%,rgba(226,112,58,.30),transparent 55%),
+      linear-gradient(200deg,rgba(63,167,150,.14),transparent 45%);
+    mix-blend-mode:normal}
+  .figure .badge{position:absolute;left:26px;bottom:26px;right:26px;z-index:4}
+  .figure .badge .nm{font-family:"Bricolage Grotesque",sans-serif;font-weight:700;font-size:1.4rem}
+  .figure .badge .ti{font-family:"IBM Plex Mono",monospace;font-size:.74rem;color:var(--amber);letter-spacing:.1em;margin-top:6px}
+  .figure .mark{position:absolute;top:26px;right:26px;font-family:"IBM Plex Mono",monospace;font-size:.66rem;color:var(--fog);letter-spacing:.14em}
+
+  /* ---------- STATS ---------- */
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border-block:1px solid var(--line)}
+  .stat{background:var(--ink);padding:46px 26px;text-align:center}
+  .stat .big{font-family:"Bricolage Grotesque",sans-serif;font-weight:800;font-size:clamp(2.4rem,5vw,3.4rem);color:var(--amber);line-height:1}
+  .stat .cap{font-family:"IBM Plex Mono",monospace;font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--fog);margin-top:12px}
+
+  /* ---------- SECTORS ---------- */
+  .sectors-list{border-top:1px solid var(--line)}
+  .srow{display:grid;grid-template-columns:60px 1fr auto;gap:28px;align-items:center;padding:30px 0;border-bottom:1px solid var(--line);transition:.35s}
+  .srow:hover{padding-left:14px;background:linear-gradient(90deg,rgba(226,112,58,.06),transparent)}
+  .srow .idx{font-family:"IBM Plex Mono",monospace;color:var(--amber);font-size:.85rem}
+  .srow .ttl{font-family:"Bricolage Grotesque",sans-serif;font-size:1.5rem;font-weight:600}
+  .srow .dsc{color:var(--fog);font-size:.95rem;max-width:520px;justify-self:start;grid-column:2}
+  .srow .arr{color:var(--fog);transition:.3s}
+  .srow:hover .arr{color:var(--amber);transform:translateX(6px)}
+
+  /* ---------- TRACK RECORD ---------- */
+  .operators{display:flex;flex-wrap:wrap;gap:14px;margin-bottom:64px}
+  .operators .op{font-family:"Bricolage Grotesque",sans-serif;font-weight:700;font-size:1.05rem;letter-spacing:.02em;color:var(--bone);padding:12px 22px;border:1px solid var(--line);border-radius:100px;background:var(--ink-2);transition:.3s}
+  .operators .op:hover{border-color:var(--amber);color:var(--amber)}
+  .projects{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+  .proj{border:1px solid var(--line);border-radius:var(--r);padding:32px 30px;background:var(--ink-2);position:relative;overflow:hidden;transition:.35s}
+  .proj:hover{transform:translateY(-4px);border-color:var(--line-strong)}
+  .proj .tag{font-family:"IBM Plex Mono",monospace;font-size:.68rem;letter-spacing:.14em;text-transform:uppercase;color:var(--amber)}
+  .proj h3{font-size:1.3rem;margin:16px 0 12px;font-weight:600}
+  .proj p{color:var(--fog);font-size:.93rem}
+  @media(max-width:980px){.projects{grid-template-columns:1fr}}
+
+  /* ---------- CONTACT ---------- */
+  .contact{background:var(--ink-2);border:1px solid var(--line);border-radius:calc(var(--r) + 6px);padding:64px;display:grid;grid-template-columns:1fr 1fr;gap:56px;position:relative;overflow:hidden}
+  .contact::before{content:"";position:absolute;top:-40%;right:-10%;width:480px;height:480px;background:radial-gradient(circle,rgba(226,112,58,.16),transparent 70%);pointer-events:none}
+  .contact h2{font-size:clamp(2rem,4vw,3rem);margin:16px 0 20px}
+  .contact .lede{color:var(--fog);max-width:420px}
+  .contact .detail{margin-top:34px}
+  .contact .detail .lbl{font-family:"IBM Plex Mono",monospace;font-size:.7rem;letter-spacing:.16em;text-transform:uppercase;color:var(--fog)}
+  .contact .detail .val{font-size:1.08rem;margin-top:5px}
+  form{display:flex;flex-direction:column;gap:16px}
+  .field label{font-family:"IBM Plex Mono",monospace;font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;color:var(--fog);display:block;margin-bottom:7px}
+  .field input,.field textarea,.field select{
+    width:100%;background:var(--ink);border:1px solid var(--line);border-radius:9px;color:var(--bone);
+    padding:13px 15px;font-family:"IBM Plex Sans",sans-serif;font-size:.95rem;transition:.25s;
+  }
+  .field input:focus,.field textarea:focus,.field select:focus{outline:none;border-color:var(--amber)}
+  form button{margin-top:8px;cursor:pointer;border:none;justify-content:center}
+
+  /* ---------- FOOTER ---------- */
+  footer{border-top:1px solid var(--line);padding:54px 0 36px;margin-top:30px}
+  .foot{display:flex;justify-content:space-between;align-items:flex-start;gap:40px;flex-wrap:wrap}
+  .foot .col h4{font-family:"IBM Plex Mono",monospace;font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;color:var(--fog);margin-bottom:16px;font-weight:400}
+  .foot .col a{display:block;color:var(--fog);font-size:.92rem;margin-bottom:10px;transition:.2s}
+  .foot .col a:hover{color:var(--amber)}
+  .foot-bottom{display:flex;justify-content:space-between;align-items:center;margin-top:48px;padding-top:26px;border-top:1px solid var(--line);color:var(--fog);font-size:.82rem;flex-wrap:wrap;gap:12px}
+
+  /* ---------- REVEAL ---------- */
+  .reveal{opacity:0;transform:translateY(28px);transition:.9s cubic-bezier(.16,1,.3,1)}
+  .reveal.in{opacity:1;transform:none}
+
+  /* ---------- RESPONSIVE ---------- */
+  @media(max-width:980px){
+    .hero-grid,.about,.contact{grid-template-columns:1fr;gap:40px}
+    .hero-side{border-left:0;border-top:1px solid var(--line);padding-left:0;padding-top:18px}
+    .cards{grid-template-columns:1fr 1fr}
+    .stats{grid-template-columns:1fr 1fr}
+  }
+  @media(max-width:680px){
+    .navlinks{position:fixed;inset:74px 0 auto 0;background:var(--ink-2);flex-direction:column;gap:0;padding:10px 28px 26px;border-bottom:1px solid var(--line);transform:translateY(-120%);transition:.4s;align-items:flex-start}
+    .navlinks.open{transform:none}
+    .navlinks a{padding:14px 0;width:100%;border-bottom:1px solid var(--line);font-size:1rem}
+    .navlinks .btn{margin-top:14px}
+    .burger{display:flex}
+    .cards,.stats{grid-template-columns:1fr}
+    .contact{padding:36px 26px}
+    .srow{grid-template-columns:auto 1fr;gap:16px}
+    .srow .dsc{grid-column:1/-1}
+    .srow .arr{display:none}
+    section{padding:72px 0}
+  }
+</style>
+</head>
+<body>
+
+<header id="hdr">
+  <div class="wrap nav">
+    <a href="#top" class="brand">
+      <span class="glyph">
+        <svg viewBox="0 0 32 32" fill="none">
+          <path d="M16 2C16 2 6 13 6 21a10 10 0 0 0 20 0C26 13 16 2 16 2Z" stroke="#E2703A" stroke-width="2"/>
+          <path d="M16 9C16 9 11 15 11 20a5 5 0 0 0 10 0C21 15 16 9 16 9Z" fill="#E2703A" fill-opacity=".25" stroke="#E2703A" stroke-width="1.4"/>
+        </svg>
+      </span>
+      <span>TECHNIFLUIDS<small>NIGERIA LIMITED</small></span>
+    </a>
+    <nav class="navlinks" id="menu">
+      <a href="#services">Services</a>
+      <a href="#about">About</a>
+      <a href="#capabilities">Capabilities</a>
+      <a href="#track-record">Track Record</a>
+      <a href="#contact">Contact</a>
+      <a href="#contact" class="btn solid">Request a Consultation</a>
+    </nav>
+    <button class="burger" id="burger" aria-label="Menu"><span></span><span></span><span></span></button>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="wrap">
+      <div class="hero-grid">
+        <div>
+          <span class="eyebrow reveal">Drilling Fluids Engineering · Lagos, Nigeria</span>
+          <h1 class="reveal">Engineered fluid systems for <em>uptime, recovery</em> &amp; safety.</h1>
+          <p class="lede reveal">Technifluids Nigeria Limited delivers drilling and completion fluids engineering, expert mud-engineering personnel and reservoir drill-in fluid (RDIF) solutions to operators across Nigeria's onshore, swamp and offshore assets — backed by 35+ years on the rig.</p>
+          <div class="hero-cta reveal">
+            <a href="#contact" class="btn solid">Start a project →</a>
+            <a href="#services" class="btn">Our services</a>
+          </div>
+        </div>
+        <div class="hero-side reveal">
+          <div class="row"><div class="k">35+</div><div class="lbl">Years field experience</div></div>
+          <div class="row"><div class="k">50+</div><div class="lbl">Wells delivered</div></div>
+          <div class="row"><div class="k">COREN</div><div class="lbl">Certified consultancy</div></div>
+        </div>
+      </div>
+    </div>
+    <div class="ticker reveal">
+      <div class="track">
+        <span>Water-Based Muds</span><span>Oil-Based Muds</span><span>RDIF</span><span>Mud Engineering Personnel</span><span>Completion Fluids</span><span>Hydraulics Optimisation</span><span>QHSE</span><span>Nigerian Content</span>
+        <span>Water-Based Muds</span><span>Oil-Based Muds</span><span>RDIF</span><span>Mud Engineering Personnel</span><span>Completion Fluids</span><span>Hydraulics Optimisation</span><span>QHSE</span><span>Nigerian Content</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVICES -->
+  <section id="services">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <span class="eyebrow">What we do</span>
+        <h2>Specialist services across the fluids lifecycle.</h2>
+        <p>A focused oilfield service company built around one discipline done exceptionally well: the design, engineering and management of drilling and completion fluids.</p>
+      </div>
+      <div class="cards">
+        <div class="card reveal">
+          <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 2v8m0 0c-3 4-5 6-5 9a5 5 0 0 0 10 0c0-3-2-5-5-9Z"/></svg></div>
+          <span class="num">01</span>
+          <h3>Drilling Fluids Design</h3>
+          <p>Water-based, oil-based and synthetic mud programmes engineered for your formation — with hydraulics and rheology optimisation that keeps the well stable and on schedule.</p>
+        </div>
+        <div class="card reveal">
+          <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M9 3v6l-5 9a2 2 0 0 0 2 3h12a2 2 0 0 0 2-3l-5-9V3"/><path d="M7 3h10"/></svg></div>
+          <span class="num">02</span>
+          <h3>Reservoir Drill-In Fluids (RDIF)</h3>
+          <p>Purpose-built drill-in and completion fluid systems that minimise formation damage and maximise well productivity — proven in key Niger Delta and deepwater fields.</p>
+        </div>
+        <div class="card reveal">
+          <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 3l9 5-9 5-9-5 9-5Z"/><path d="M21 8v6M7 11v4c0 1.5 2.5 3 5 3s5-1.5 5-3v-4"/></svg></div>
+          <span class="num">03</span>
+          <h3>Mud Engineering Personnel</h3>
+          <p>Experienced drilling fluids supervisors and mud engineers deployed to your rigs — supervision, daily operations and real-time decision support, onshore or offshore.</p>
+        </div>
+        <div class="card reveal">
+          <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/></svg></div>
+          <span class="num">04</span>
+          <h3>Field Troubleshooting</h3>
+          <p>Rapid response to fluid losses, wellbore-stability issues and stuck-pipe risk — typically resolved within 24–48 hours to protect rig time and reduce NPT.</p>
+        </div>
+        <div class="card reveal">
+          <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 7l9-4 9 4-9 4-9-4Z"/><path d="M3 7v6l9 4 9-4V7"/></svg></div>
+          <span class="num">05</span>
+          <h3>QHSE &amp; Nigerian Content</h3>
+          <p>Compliance support aligned to the Nigerian Content Act and NUPRC/DPR/NNPC requirements, with QHSE protocols built for a zero-incident operation.</p>
+        </div>
+        <div class="card reveal">
+          <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 3l9 5-9 5-9-5 9-5Z"/><path d="M21 8v6M7 11v4c0 1.5 2.5 3 5 3s5-1.5 5-3v-4"/></svg></div>
+          <span class="num">06</span>
+          <h3>Training &amp; Technical Advisory</h3>
+          <p>Competency development for engineers and crews, fluid programme audits, tender and proposal support, and independent vendor evaluation.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about">
+    <div class="wrap about">
+      <div class="about-copy reveal">
+        <span class="eyebrow">Who we are</span>
+        <h2>Three decades on the rig. Indigenous, independent, certified.</h2>
+        <p><strong>Technifluids Nigeria Limited</strong> is a Lagos-based oilfield service and consultancy company, founded in 2018, providing drilling fluids solutions and mud-engineering personnel to Nigeria's petroleum sector. We partner with operators and drilling contractors to solve the fluids problems that cost rig time, recovery and money.</p>
+        <p>We work as an independent technical partner — accountable to the well, not to a product catalogue. Whether supervising at the wellsite or advising from the office, our goal is the same: the right fluid system, performing reliably, safely and economically, in full compliance with Nigerian Content requirements.</p>
+        <p>The company is led by <strong>Ebire Emmanuel Pelumi</strong>, a COREN-certified Drilling Fluids Consultant with 35+ years optimising fluids for major operators including Chevron, Shell and Total — from the Niger Delta to deepwater West Africa.</p>
+        <div class="hero-cta">
+          <a href="#track-record" class="btn">Track record</a>
+          <a href="#contact" class="btn solid">Work with us →</a>
+        </div>
+      </div>
+      <div class="figure reveal">
+        <img class="photo" src="assets/pelumi.jpg" alt="Ebire Emmanuel Pelumi, Managing Director of Technifluids Nigeria Limited" />
+        <div class="grade"></div>
+        <div class="pat"></div>
+        <div class="mark" style="z-index:4">EST. 2018 · LAGOS</div>
+        <div class="badge">
+          <div class="nm">Ebire Emmanuel Pelumi</div>
+          <div class="ti">MANAGING DIRECTOR · COREN-CERTIFIED</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STATS -->
+  <div class="stats reveal">
+    <div class="stat"><div class="big">50+</div><div class="cap">Wells Delivered</div></div>
+    <div class="stat"><div class="big">$12M+</div><div class="cap">Contracts Secured</div></div>
+    <div class="stat"><div class="big">3</div><div class="cap">Patented Additives</div></div>
+    <div class="stat"><div class="big">Zero</div><div class="cap">Fluid-Related NPT</div></div>
+  </div>
+
+  <!-- CAPABILITIES / SECTORS -->
+  <section id="capabilities">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <span class="eyebrow">Where we add value</span>
+        <h2>Built for the realities of the field.</h2>
+      </div>
+      <div class="sectors-list">
+        <div class="srow reveal">
+          <div class="idx">/01</div>
+          <div class="ttl">Onshore &amp; Swamp Drilling</div>
+          <div class="dsc">Fluid systems tuned for Niger Delta lithology, reactive shales and narrow drilling windows.</div>
+          <div class="arr">→</div>
+        </div>
+        <div class="srow reveal">
+          <div class="idx">/02</div>
+          <div class="ttl">Offshore &amp; Deepwater</div>
+          <div class="dsc">High-performance and synthetic-based systems for ECD-sensitive, HPHT and extended-reach wells.</div>
+          <div class="arr">→</div>
+        </div>
+        <div class="srow reveal">
+          <div class="idx">/03</div>
+          <div class="ttl">Workover &amp; Well Intervention</div>
+          <div class="dsc">Brine and packer-fluid programmes that minimise formation damage and downtime.</div>
+          <div class="arr">→</div>
+        </div>
+        <div class="srow reveal">
+          <div class="idx">/04</div>
+          <div class="ttl">Production &amp; Flow Assurance</div>
+          <div class="dsc">Chemical treatment strategies that defend integrity, uptime and export quality.</div>
+          <div class="arr">→</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TRACK RECORD -->
+  <section id="track-record">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <span class="eyebrow">Track record</span>
+        <h2>Trusted on wells that don't allow mistakes.</h2>
+        <p>Across 35+ years, our leadership has engineered fluids for the major operators working Nigeria and West Africa.</p>
+      </div>
+      <div class="operators reveal">
+        <span class="op">Chevron</span>
+        <span class="op">Shell</span>
+        <span class="op">TotalEnergies</span>
+        <span class="op">Mobil</span>
+        <span class="op">Agip</span>
+        <span class="op">Addax</span>
+        <span class="op">Newcross / Panocean</span>
+        <span class="op">Aradel (NDPR)</span>
+      </div>
+      <div class="projects">
+        <div class="proj reveal">
+          <span class="tag">Angola · Deepwater</span>
+          <h3>Congo River Crossing</h3>
+          <p>Led drilling fluids operations for Chevron's high-risk subsea project, directing 15+ wellsite engineers and a mud plant with <strong style="color:var(--bone);font-weight:500">zero fluid-related NPT</strong>.</p>
+        </div>
+        <div class="proj reveal">
+          <span class="tag">Nigeria · Deepwater RDIF</span>
+          <h3>Total OML 130</h3>
+          <p>Designed reservoir drill-in fluid systems that minimised formation damage and protected well productivity in a flagship deepwater field.</p>
+        </div>
+        <div class="proj reveal">
+          <span class="tag">Niger Delta · Current</span>
+          <h3>Newcross (Panocean)</h3>
+          <p>Currently engaged via Geo-Well Konsult, supervising drilling fluids across two active operating rigs — onshore Niger Delta.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact">
+    <div class="wrap">
+      <div class="contact reveal">
+        <div>
+          <span class="eyebrow">Get in touch</span>
+          <h2>Let's solve your fluids challenge.</h2>
+          <p class="lede">Tell us about your well, your asset or your programme. We'll respond with a focused plan and a clear scope.</p>
+          <div class="detail">
+            <div class="lbl">Email</div>
+            <div class="val"><a href="mailto:epelumi@technifluids.com">epelumi@technifluids.com</a></div>
+          </div>
+          <div class="detail">
+            <div class="lbl">Phone</div>
+            <div class="val"><a href="tel:+2347051093705">+234 705 109 3705</a> &nbsp;·&nbsp; <a href="tel:+2348033710660">+234 803 371 0660</a></div>
+          </div>
+          <div class="detail">
+            <div class="lbl">Location</div>
+            <div class="val">Lagos, Nigeria</div>
+          </div>
+        </div>
+        <form id="cform" onsubmit="return submitForm(event)">
+          <div class="field">
+            <label for="name">Full name</label>
+            <input id="name" name="name" required placeholder="Your name" />
+          </div>
+          <div class="field">
+            <label for="email">Work email</label>
+            <input id="email" name="email" type="email" required placeholder="you@company.com" />
+          </div>
+          <div class="field">
+            <label for="topic">Area of interest</label>
+            <select id="topic" name="topic">
+              <option>Drilling Fluids Design</option>
+              <option>Reservoir Drill-In Fluids (RDIF)</option>
+              <option>Mud Engineering Personnel</option>
+              <option>Field Troubleshooting</option>
+              <option>QHSE &amp; Nigerian Content</option>
+              <option>Training &amp; Technical Advisory</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="msg">Briefly, what do you need?</label>
+            <textarea id="msg" name="msg" rows="4" placeholder="A few lines about your project..."></textarea>
+          </div>
+          <button type="submit" class="btn solid">Send enquiry →</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <div class="col" style="max-width:300px">
+        <a href="#top" class="brand" style="margin-bottom:14px">
+          <span class="glyph"><svg viewBox="0 0 32 32" fill="none"><path d="M16 2C16 2 6 13 6 21a10 10 0 0 0 20 0C26 13 16 2 16 2Z" stroke="#E2703A" stroke-width="2"/></svg></span>
+          <span>TECHNIFLUIDS<small>NIGERIA LIMITED</small></span>
+        </a>
+        <p style="color:var(--fog);font-size:.9rem">Drilling fluids engineering &amp; mud-engineering personnel. Lagos, Nigeria. COREN-certified, independent, HSE-first.</p>
+      </div>
+      <div class="col"><h4>Services</h4>
+        <a href="#services">Drilling Fluids Design</a><a href="#services">RDIF</a><a href="#services">Mud Engineering Personnel</a><a href="#services">Field Troubleshooting</a>
+      </div>
+      <div class="col"><h4>Company</h4>
+        <a href="#about">About</a><a href="#capabilities">Capabilities</a><a href="#track-record">Track Record</a><a href="#contact">Contact</a>
+      </div>
+      <div class="col"><h4>Connect</h4>
+        <a href="mailto:epelumi@technifluids.com">epelumi@technifluids.com</a><a href="#contact">Request consultation</a>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© <span id="yr"></span> Technifluids Nigeria Limited. All rights reserved.</span>
+      <span class="mono">RC ________ · Nigeria</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // year
+  document.getElementById('yr').textContent = new Date().getFullYear();
+
+  // nav scroll state
+  const hdr=document.getElementById('hdr');
+  addEventListener('scroll',()=>hdr.classList.toggle('scrolled',scrollY>30));
+
+  // mobile menu
+  const burger=document.getElementById('burger'),menu=document.getElementById('menu');
+  burger.addEventListener('click',()=>menu.classList.toggle('open'));
+  menu.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>menu.classList.remove('open')));
+
+  // reveal on scroll, staggered
+  const io=new IntersectionObserver((entries)=>{
+    entries.forEach((e,i)=>{
+      if(e.isIntersecting){
+        setTimeout(()=>e.target.classList.add('in'),i*70);
+        io.unobserve(e.target);
+      }
+    });
+  },{threshold:.12});
+  document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+
+  // form (placeholder -> mailto)
+  function submitForm(ev){
+    ev.preventDefault();
+    const f=ev.target;
+    const subject=encodeURIComponent('Enquiry: '+f.topic.value);
+    const body=encodeURIComponent(`Name: ${f.name.value}\nEmail: ${f.email.value}\nInterest: ${f.topic.value}\n\n${f.msg.value}`);
+    window.location.href=`mailto:epelumi@technifluids.com?subject=${subject}&body=${body}`;
+    return false;
+  }
+</script>
+</body>
+</html>

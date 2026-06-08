@@ -1,0 +1,6 @@
+# Keep private source material out of the public repo
+*.pdf
+WhatsApp*.jpeg
+WhatsApp*.jpg
+assets/pelumi-src.jpg
+.DS_Store
